@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Віртуальний музей — Митці Північного Відродження</title>
+  <meta name="description" content="Короткий віртуальний музей, присвячений художникам Північного Відродження: біографії, твори, галерея та ресурси для вивчення.">
+  <style>
+    :root{
+      --bg:#f6f5f3; /* світлий паперовий фон */
+      --accent:#0f4c81; /* темно-синій */
+      --muted:#6b6b6b;
+      --card:#ffffff;
+      --glass: rgba(255,255,255,0.7);
+      --max-width:1100px;
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0; background:var(--bg); color:#222}
+    .wrap{max-width:var(--max-width); margin:36px auto; padding:24px}
+
+    header{display:flex;align-items:center;gap:18px}
+    .logo{display:flex;flex-direction:column}
+    .logo h1{margin:0;font-size:20px;color:var(--accent)}
+    .logo p{margin:0;font-size:13px;color:var(--muted)}
+
+    nav{margin-left:auto}
+    nav a{margin-left:16px;text-decoration:none;color:var(--accent);font-weight:600}
+
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:24px;margin-top:28px;align-items:center}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.9), var(--glass)); padding:28px;border-radius:var(--radius);box-shadow:0 8px 30px rgba(12,18,30,0.06)}
+    .hero h2{margin:0 0 12px 0;font-size:28px;color:#0b3a5f}
+    .hero p{margin:0;color:var(--muted);line-height:1.5}
+    .cta{margin-top:18px;display:flex;gap:12px}
+    .btn{background:var(--accent);color:white;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:600}
+    .btn.ghost{background:transparent;color:var(--accent);border:2px solid rgba(15,76,129,0.12)}
+
+    .card-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:24px}
+    .artist{background:var(--card);padding:14px;border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(12,18,30,0.05);display:flex;flex-direction:column}
+    .artist img{width:100%;height:180px;object-fit:cover;border-radius:10px}
+    .artist h3{margin:10px 0 6px 0;font-size:16px}
+    .artist p{margin:0;color:var(--muted);font-size:14px}
+
+    .about{display:flex;gap:18px;margin-top:28px}
+    .about .text{flex:1;background:var(--card);padding:18px;border-radius:12px}
+    .about .side{width:280px;background:var(--card);padding:18px;border-radius:12px}
+
+    footer{margin-top:36px;padding:18px;text-align:center;color:var(--muted);font-size:13px}
+
+    /* responsive */
+    @media (max-width:960px){
+      .hero{grid-template-columns:1fr}
+      nav{display:none}
+      .about{flex-direction:column}
+    }
+
+    /* Small helpers for editing in the editor */
+    .editable{outline:1px dashed rgba(15,76,129,0.08);padding:6px;border-radius:8px}
+    /* Use comments in the HTML to remind where to change colors/images */
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">
+        <h1>Віртуальний музей</h1>
+        <p>Митці Північного Відродження</p>
+      </div>
+      <nav>
+        <a href="#about">Про епоху</a>
+        <a href="#gallery">Галерея</a>
+        <a href="#resources">Ресурси</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <article class="hero-card">
+        <h2 contenteditable class="editable">Митці Північного Відродження: майстри деталізації та символіки</h2>
+        <p contenteditable class="editable">Цей невеликий онлайн‑музей знайомить з найвідомішими художниками Півночі: їхнім життям, техніками та найзначнішими працями. Використовуйте цей макет як базу — змінюйте тексти, кольори та зображення в редакторі.</p>
+        <div class="cta">
+          <a class="btn" href="#gallery">Перейти в галерею</a>
+          <a class="btn ghost" href="#about">Дізнатися більше</a>
+        </div>
+      </article>
+
+      <aside class="hero-card" style="display:flex;flex-direction:column;gap:12px;">
+        <!-- Replace these image URLs with your own or upload to the editor assets -->
+        <img src="https://images.unsplash.com/photo-1549880338-65ddcdfd017b?auto=format&fit=crop&w=800&q=60" alt="Картина 1" style="width:100%;height:180px;object-fit:cover;border-radius:10px">
+        <div>
+          <strong>Епоха:</strong> XV–XVI ст. • Північна Європа
+        </div>
+        <div style="color:var(--muted);font-size:13px">Порада: натисніть на картинку в редакторі, щоб замінити її. Також можна поміняти кольори в :root (CSS).</div>
+      </aside>
+    </section>
+
+    <section id="gallery" class="card-gallery" aria-label="Галерея художників">
+      <!-- Repeatable artist card: change image src, name and description -->
+      <figure class="artist">
+        <img src="https://images.unsplash.com/photo-1504198458649-3128b932f49b?auto=format&fit=crop&w=900&q=60" alt="Портрет автора A">
+        <figcaption>
+          <h3 contenteditable class="editable">Ян ван Ейк</h3>
+          <p contenteditable class="editable">Нідерландський майстер, відомий своєю майстерною роботою з олійними фарбами та тонкою деталізацією.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="artist">
+        <img src="https://images.unsplash.com/photo-1529101091764-c3526daf38fe?auto=format&fit=crop&w=900&q=60" alt="Портрет автора B">
+        <figcaption>
+          <h3 contenteditable class="editable">Альбрехт Дюрер</h3>
+          <p contenteditable class="editable">Німецький художник та гравер. Відомий поєднанням науки та мистецтва в своїх працях.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="artist">
+        <img src="https://images.unsplash.com/photo-1526318472351-c75fcf0704b6?auto=format&fit=crop&w=900&q=60" alt="Портрет автора C">
+        <figcaption>
+          <h3 contenteditable class="editable">Ганс Мемлінг</h3>
+          <p contenteditable class="editable">Фламандський майстер, чиї композиції вирізняються чистотою форм та виразною символікою.</p>
+        </figcaption>
+      </figure>
+
+      <!-- Add more artist cards as needed -->
+    </section>
+
+    <section id="about" class="about">
+      <div class="text">
+        <h3 contenteditable class="editable">Про Північне Відродження</h3>
+        <p contenteditable class="editable">Північне Відродження розвивалося в Північній Європі приблизно у XV–XVI століттях. На відміну від італійської школи, північні майстри робили акцент на деталях, текстурах та побутових сценах. Тут ви можете додати короткі біографії художників, розбори творів або навчальні завдання для учнів.</p>
+      </div>
+      <aside class="side">
+        <h4>Швидкі посилання</h4>
+        <ul>
+          <li><a href="#gallery">Галерея</a></li>
+          <li><a href="#resources">Ресурси для вчителя</a></li>
+          <li><a href="#">Контакти</a></li>
+        </ul>
+      </aside>
+    </section>
+
+    <section id="resources" style="margin-top:22px;background:var(--card);padding:18px;border-radius:12px">
+      <h3>Ресурси</h3>
+      <p contenteditable class="editable">Тут можна розмістити посилання на книги, онлайн‑колекції музеїв, додаткові матеріали для класу та завдання.</p>
+    </section>
+
+    <footer>
+      © Віртуальний музей — Митці Північного Відродження • Створено для освітніх цілей
+    </footer>
+  </div>
+
+  <!--
+    Поради для редактора:
+    - Щоб змінити основні кольори, відредагуйте змінні у :root.
+    - Щоб замінити зображення, змініть атрибути src у <img> на ваші файли в assets редактора або на інші URL.
+    - Компоненти з класом `editable` мають атрибут contenteditable — редагуйте текст прямо у візуальному редакторі.
+    - Якщо хочете додати сторінку для кожного художника, створіть окремі HTML-файли і додайте посилання у картки.
+  -->
+</body>
+</html>
